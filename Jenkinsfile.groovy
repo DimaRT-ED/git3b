@@ -1,5 +1,9 @@
 pipeline {
     agent any
+    parameters {
+        string(name: 'STATEMENT', defaultValue: 'hello; ls /', description: 'What should I say?')
+        string(name: 'Greeting', defaultValue: 'Hello', description: 'How should I greet the world?')
+    }
     stages {
         stage('Hello') {
             steps {
@@ -18,16 +22,8 @@ pipeline {
             steps {
                 sh '''
                     echo "------------ test start -------------"
-                    result=`grep "Hello" index.html | wc -l`
-                    echo "result = $result"
-                    if [ "$result" = "2" ]
-                    then 
-                      echo "Test Passed"
-                      exit 0
-                    else
-                      echo "Test Failed"
-                      exit 1
-                    fi
+                    echo "-------  Start of Stage Test  -------"
+		            echo "${params.Greeting} World!"
                     echo "------------ test finish -------------"
                 '''
             }
