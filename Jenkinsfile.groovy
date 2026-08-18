@@ -10,7 +10,6 @@ pipeline {
                 sh '''
                     echo "------------ build start -------------"
                     ls -la
-                    git clone https://github.com/DimaRT-ED/gitTaasuka1.git
                     cd gitTaasuka1
                     chmod +x run.sh
                     ./run.sh
