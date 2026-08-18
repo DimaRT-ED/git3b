@@ -4,6 +4,8 @@ pipeline {
         stage('Hello') {
             steps {
                 sh '''
+                    ls -la
+                    git clone https://github.com/DimaRT-ED/gitTaasuka1.git
                     echo "------------ build start -------------"
                     cat <<EOF >  index.html
                     <html lang="en">
@@ -18,6 +20,7 @@ pipeline {
                     EOF
                     sleep 5
                     echo "------------ build finish -------------"
+                    ls -la
                 '''
             }
         }
