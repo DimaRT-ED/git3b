@@ -4,23 +4,13 @@ pipeline {
         stage('Hello') {
             steps {
                 sh '''
+                    echo "------------ build start -------------"
                     ls -la
                     git clone https://github.com/DimaRT-ED/gitTaasuka1.git
-                    echo "------------ build start -------------"
-                    cat <<EOF >  index.html
-                    <html lang="en">
-                    <head>
-                        <title>Sample HTML Page</title>
-                    </head>
-                    <body>
-                        <h1> Hello , World ! </h1>
-                        <p>This is a sample Hello HTML page.</p>
-                    </body>
-                    </html>
-                    EOF
-                    sleep 5
+                    cd gitTaasuka1
+                    chmod +x run.sh
+                    ./run.sh
                     echo "------------ build finish -------------"
-                    ls -la
                 '''
             }
         }
